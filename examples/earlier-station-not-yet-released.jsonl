@@ -1,0 +1,17 @@
+{"at":0,"kind":"endpoint","record":{"name":"local-a","epoch":1,"region":"a","services":["scan"],"capacity":6}}
+{"at":0,"kind":"endpoint","record":{"name":"local-b","epoch":1,"region":"b","services":["scan"],"capacity":6}}
+{"at":0,"kind":"endpoint","record":{"name":"shared","epoch":1,"region":"c","services":["scan"],"capacity":4}}
+{"at":0,"kind":"site","record":{"name":"a","region":"a","allowed":["a","c"],"service":"scan","demand":8,"min_local":4,"ramp":2}}
+{"at":0,"kind":"site","record":{"name":"b","region":"b","allowed":["b","c"],"service":"scan","demand":8,"min_local":4,"ramp":2}}
+{"at":1,"kind":"plan","record":{"rev":1,"time":1}}
+{"at":2,"kind":"adopted","record":{"site":"a","rev":1,"flows":{"local-a":6,"shared":2}}}
+{"at":2,"kind":"adopted","record":{"site":"b","rev":1,"flows":{"local-b":6,"shared":2}}}
+{"at":3,"kind":"health","record":{"endpoint":"local-a","epoch":1,"cap":8}}
+{"at":4,"kind":"health","record":{"endpoint":"local-b","epoch":1,"cap":4}}
+{"at":5,"kind":"plan","record":{"rev":2,"time":5}}
+{"at":6,"kind":"request","record":{"site":"b","service":"scan","count":8}}
+{"at":7,"kind":"restart","record":{}}
+{"at":8,"kind":"adopted","record":{"site":"a","rev":2,"flows":{"local-a":8}}}
+{"at":9,"kind":"plan","record":{"rev":3,"time":9}}
+{"at":10,"kind":"adopted","record":{"site":"b","rev":3,"flows":{"local-b":4,"shared":4}}}
+{"at":11,"kind":"inspect","record":{"site":"b"}}
